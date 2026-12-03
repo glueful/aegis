@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Route switch `rbac.routes.enabled`** (env `AEGIS_ROUTES_ENABLED`, default on). Switching it
+  off removes every `/rbac/*` HTTP route while keeping the RBAC services, the permission provider
+  and the CLI commands, for hosts that mount their own API over Aegis. It is a framework route
+  switch declared by `AegisServiceProvider::register()` (`AegisServiceProvider::ROUTE_SWITCHES`),
+  so its value is part of the cached route table's signature and flipping it rebuilds the table.
+
+### Upgrade notes
+- Requires `glueful/framework` ^1.96.0 (route switches).
+- No behaviour change by default: the switch is on, so every route registers as before.
+
 ## [1.16.1] - 2026-10-30
 ### Changed
 - The seeded `user` role now reads "An individual with an account on the platform." instead of
