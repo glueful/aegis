@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.17.0] - 2026-12-03
+
 ### Added
 - **Route switch `rbac.routes.enabled`** (env `AEGIS_ROUTES_ENABLED`, default on). Switching it
   off removes every `/rbac/*` HTTP route while keeping the RBAC services, the permission provider
