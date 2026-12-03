@@ -169,9 +169,24 @@ class AegisServiceProvider extends ServiceProvider
         ];
     }
 
+    /**
+     * The route switches src/routes.php registers behind: `config key => default`, matching
+     * config/rbac.php. A switch (not an `if (config(...))` around loadRoutesFrom()) puts the value
+     * in the cached route table's signature, so flipping it rebuilds the table instead of serving
+     * stale routes.
+     *
+     * @var array<string, bool>
+     */
+    public const ROUTE_SWITCHES = [
+        'rbac.routes.enabled' => true,
+    ];
+
     public function register(ApplicationContext $context): void
     {
         $this->mergeConfig('rbac', require __DIR__ . '/../../config/rbac.php');
+        foreach (self::ROUTE_SWITCHES as $key => $default) {
+            $this->declareRouteSwitch($key, $default);
+        }
     }
 
     public function boot(ApplicationContext $context): void
@@ -196,7 +211,8 @@ class AegisServiceProvider extends ServiceProvider
             error_log('[Aegis] command discovery failed: ' . $e->getMessage());
         }
 
-        // 2) Load routes (executes file) — guard to avoid aborting boot
+        // 2) Load routes (executes file) — guard to avoid aborting boot. The file gates itself
+        //    on the `rbac.routes.enabled` route switch (ROUTE_SWITCHES above).
         try {
             $this->loadRoutesFrom(__DIR__ . '/../routes.php');
         } catch (\Throwable $e) {

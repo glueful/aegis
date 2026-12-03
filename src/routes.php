@@ -16,6 +16,9 @@
  * (`roles.view`/`users.view`); role mutations require `roles.create|edit|delete|assign`;
  * permission-catalog and direct-permission management require `system.config`.
  *
+ * Registered only while the `rbac.routes.enabled` route switch is on (AEGIS_ROUTES_ENABLED,
+ * default on). Its value is part of the cached route table's signature.
+ *
  * OpenAPI docs for each route live as typed attributes (#[ApiOperation]/#[QueryParam]/#[ApiResponse])
  * on the controller action methods.
  */
@@ -28,6 +31,12 @@ use Glueful\Extensions\Aegis\Controllers\{
 };
 
 /** @var Router $router Router instance injected by RouteManifest::load() */
+
+// Route switch `rbac.routes.enabled` (AEGIS_ROUTES_ENABLED, default on): when off, none of the
+// /rbac/* routes register; the RBAC services and permission provider stay active.
+if (!$router->routeSwitchEnabled('rbac.routes.enabled')) {
+    return;
+}
 
 $router->group(['prefix' => '/rbac', 'middleware' => ['auth']], function(Router $router) {
 

@@ -198,7 +198,9 @@ Aegis creates the following tables:
 
 ## Configuration
 
-`config/rbac.php` ships empty so the extension can run with framework defaults. Applications can override the following keys in their app config:
+`config/rbac.php` ships only the route switch: `rbac.routes.enabled` (env `AEGIS_ROUTES_ENABLED`, default `true`). Set it to `false` to drop every `/rbac/*` HTTP route while keeping the RBAC services and permission provider, e.g. when your app mounts its own API.
+
+Everything else runs on framework defaults. Applications can override the following keys in their app config:
 
 ```php
 <?php
